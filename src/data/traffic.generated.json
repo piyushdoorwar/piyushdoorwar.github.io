@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:41:14.110Z",
+  "generatedAt": "2026-11-30T23:22:45.144Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -440,7 +440,16 @@
           "visits": 1,
           "pageViews": 1
         }
-      ]
+      ],
+      "finalized": true
+    },
+    {
+      "month": "2026-12",
+      "totals": {
+        "visits": 0,
+        "pageViews": 0
+      },
+      "countries": []
     }
   ]
 }
