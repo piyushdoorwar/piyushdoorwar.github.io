@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:57:47.869Z",
+  "generatedAt": "2026-12-03T12:34:10.007Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,10 +446,17 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 8,
-        "pageViews": 9
+        "visits": 15,
+        "pageViews": 16
       },
       "countries": [
+        {
+          "code": "CN",
+          "numericCode": "156",
+          "name": "China",
+          "visits": 7,
+          "pageViews": 7
+        },
         {
           "code": "US",
           "numericCode": "840",
@@ -465,9 +472,9 @@
           "pageViews": 3
         },
         {
-          "code": "CN",
-          "numericCode": "156",
-          "name": "China",
+          "code": "DE",
+          "numericCode": "276",
+          "name": "Germany",
           "visits": 1,
           "pageViews": 1
         }
