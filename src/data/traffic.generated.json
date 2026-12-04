@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:34:10.007Z",
+  "generatedAt": "2026-12-04T19:01:26.657Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,16 +446,16 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 15,
-        "pageViews": 16
+        "visits": 22,
+        "pageViews": 25
       },
       "countries": [
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 7,
-          "pageViews": 7
+          "visits": 12,
+          "pageViews": 12
         },
         {
           "code": "US",
@@ -472,9 +472,23 @@
           "pageViews": 3
         },
         {
+          "code": "NL",
+          "numericCode": "528",
+          "name": "Netherlands",
+          "visits": 1,
+          "pageViews": 3
+        },
+        {
           "code": "DE",
           "numericCode": "276",
           "name": "Germany",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "ES",
+          "numericCode": "724",
+          "name": "Spain",
           "visits": 1,
           "pageViews": 1
         }
