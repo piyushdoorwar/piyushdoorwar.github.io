@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:45:55.982Z",
+  "generatedAt": "2026-12-06T18:43:00.175Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,10 +446,17 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 27,
-        "pageViews": 31
+        "visits": 48,
+        "pageViews": 53
       },
       "countries": [
+        {
+          "code": "US",
+          "numericCode": "840",
+          "name": "United States",
+          "visits": 23,
+          "pageViews": 23
+        },
         {
           "code": "CN",
           "numericCode": "156",
@@ -458,30 +465,37 @@
           "pageViews": 12
         },
         {
-          "code": "US",
-          "numericCode": "840",
-          "name": "United States",
-          "visits": 7,
-          "pageViews": 7
-        },
-        {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 4,
-          "pageViews": 6
+          "visits": 6,
+          "pageViews": 9
         },
         {
           "code": "NL",
           "numericCode": "528",
           "name": "Netherlands",
-          "visits": 1,
-          "pageViews": 3
+          "visits": 2,
+          "pageViews": 4
         },
         {
           "code": "DE",
           "numericCode": "276",
           "name": "Germany",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "TW",
+          "numericCode": "158",
+          "name": "Taiwan",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "CA",
+          "numericCode": "124",
+          "name": "Canada",
           "visits": 1,
           "pageViews": 1
         },
