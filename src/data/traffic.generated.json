@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:48:32.453Z",
+  "generatedAt": "2026-12-08T21:55:54.452Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,30 +446,30 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 69,
-        "pageViews": 79
+        "visits": 85,
+        "pageViews": 135
       },
       "countries": [
-        {
-          "code": "US",
-          "numericCode": "840",
-          "name": "United States",
-          "visits": 24,
-          "pageViews": 24
-        },
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 23,
-          "pageViews": 31
+          "visits": 30,
+          "pageViews": 78
+        },
+        {
+          "code": "US",
+          "numericCode": "840",
+          "name": "United States",
+          "visits": 25,
+          "pageViews": 25
         },
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 14,
-          "pageViews": 14
+          "visits": 20,
+          "pageViews": 20
         },
         {
           "code": "NL",
@@ -477,6 +477,13 @@
           "name": "Netherlands",
           "visits": 2,
           "pageViews": 4
+        },
+        {
+          "code": "CA",
+          "numericCode": "124",
+          "name": "Canada",
+          "visits": 2,
+          "pageViews": 2
         },
         {
           "code": "DE",
@@ -489,13 +496,6 @@
           "code": "TW",
           "numericCode": "158",
           "name": "Taiwan",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "CA",
-          "numericCode": "124",
-          "name": "Canada",
           "visits": 1,
           "pageViews": 1
         },
@@ -517,6 +517,13 @@
           "code": "FR",
           "numericCode": "250",
           "name": "France",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "KR",
+          "numericCode": "410",
+          "name": "South Korea",
           "visits": 1,
           "pageViews": 1
         }
