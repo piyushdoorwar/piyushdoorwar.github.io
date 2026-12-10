@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:55:54.452Z",
+  "generatedAt": "2026-12-10T00:52:45.406Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,77 +446,49 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 85,
-        "pageViews": 135
+        "visits": 132,
+        "pageViews": 183
       },
       "countries": [
-        {
-          "code": "IN",
-          "numericCode": "356",
-          "name": "India",
-          "visits": 30,
-          "pageViews": 78
-        },
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 25,
-          "pageViews": 25
+          "visits": 70,
+          "pageViews": 71
+        },
+        {
+          "code": "IN",
+          "numericCode": "356",
+          "name": "India",
+          "visits": 29,
+          "pageViews": 79
         },
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 20,
-          "pageViews": 20
-        },
-        {
-          "code": "NL",
-          "numericCode": "528",
-          "name": "Netherlands",
-          "visits": 2,
-          "pageViews": 4
-        },
-        {
-          "code": "CA",
-          "numericCode": "124",
-          "name": "Canada",
-          "visits": 2,
-          "pageViews": 2
-        },
-        {
-          "code": "DE",
-          "numericCode": "276",
-          "name": "Germany",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "TW",
-          "numericCode": "158",
-          "name": "Taiwan",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "DK",
-          "numericCode": "208",
-          "name": "Denmark",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "ES",
-          "numericCode": "724",
-          "name": "Spain",
-          "visits": 1,
-          "pageViews": 1
+          "visits": 29,
+          "pageViews": 29
         },
         {
           "code": "FR",
           "numericCode": "250",
           "name": "France",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "GB",
+          "numericCode": "826",
+          "name": "United Kingdom",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "CA",
+          "numericCode": "124",
+          "name": "Canada",
           "visits": 1,
           "pageViews": 1
         },
