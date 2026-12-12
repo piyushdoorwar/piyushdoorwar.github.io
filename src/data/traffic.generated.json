@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:23:09.660Z",
+  "generatedAt": "2026-12-12T03:20:33.523Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,42 +446,42 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 147,
-        "pageViews": 200
+        "visits": 166,
+        "pageViews": 228
       },
       "countries": [
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 72,
-          "pageViews": 73
+          "visits": 74,
+          "pageViews": 75
         },
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 40,
-          "pageViews": 92
+          "visits": 54,
+          "pageViews": 115
         },
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 31,
-          "pageViews": 31
-        },
-        {
-          "code": "GB",
-          "numericCode": "826",
-          "name": "United Kingdom",
-          "visits": 1,
-          "pageViews": 1
+          "visits": 34,
+          "pageViews": 34
         },
         {
           "code": "FR",
           "numericCode": "250",
           "name": "France",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "GB",
+          "numericCode": "826",
+          "name": "United Kingdom",
           "visits": 1,
           "pageViews": 1
         },
