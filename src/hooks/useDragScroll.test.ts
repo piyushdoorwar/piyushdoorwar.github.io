@@ -124,6 +124,33 @@ describe('scroll snapping handover', () => {
     act(() => result.current.stopAnimation())
     expect(rail.style.scrollSnapType).toBe('')
   })
+
+  it('restores snapping when a press leaves the rail before a drag has started', () => {
+    const { rail, result } = setup()
+    const handlers = result.current.dragHandlers
+    const pointer = pointerEvent({ clientX: 300, timeStamp: 0 })
+    act(() => handlers.onPointerDown(pointer))
+    act(() => handlers.onPointerLeave({ ...pointer, currentTarget: rail }))
+    expect(rail.style.scrollSnapType).toBe('')
+  })
+})
+
+describe('stepping through slides', () => {
+  it('advances twice when two steps are requested before the first glide completes', async () => {
+    const { rail, result } = setup({ reduceMotion: false })
+    act(() => {
+      result.current.stepBy(1)
+      result.current.stepBy(1)
+    })
+    await vi.waitFor(() => expect(rail.scrollLeft).toBe(750))
+  })
+
+  it('steps back from the last reachable point even when several slides share it', () => {
+    const { rail, result } = setup({ snapPoints: [...SNAP_POINTS, 1875, 2250] })
+    rail.scrollLeft = MAX_SCROLL
+    act(() => result.current.stepBy(-1))
+    expect(rail.scrollLeft).toBe(1125)
+  })
 })
 
 describe('one-to-one tracking', () => {

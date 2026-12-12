@@ -28,7 +28,6 @@ beforeAll(() => {
 
 afterEach(cleanup)
 
-/** Real time, so the exit spring runs to completion and AnimatePresence can tidy up. */
 const settle = (ms: number) =>
   act(async () => {
     await new Promise((resolve) => setTimeout(resolve, ms))
@@ -46,49 +45,44 @@ function setup() {
 }
 
 describe('turning a page of articles', () => {
-  it('leaves exactly one page behind once the turn has finished', async () => {
+  it('replaces the article links immediately when the page turns', () => {
     const { pages, button, status } = setup()
     expect(pages()).toHaveLength(1)
     expect(status()).toMatch(/^Page 1 of/)
 
+    const outgoing = pages()[0]!
     act(() => button('Next').click())
-    // Mid-turn both pages are mounted; the outgoing one is out of flow.
-    expect(pages()).toHaveLength(2)
-
-    await settle(1200)
-    // The outgoing page must actually be removed, or every turn would leak a stale
-    // grid absolutely positioned over the live one.
     expect(pages()).toHaveLength(1)
+    expect(outgoing.isConnected).toBe(false)
     expect(status()).toMatch(/^Page 2 of/)
   })
 
   it('settles the arriving page at full opacity and no offset', async () => {
     const { pages, button } = setup()
     act(() => button('Next').click())
-    await settle(1200)
+    await settle(400)
 
     const [settled] = pages()
     expect(settled.style.opacity === '' || settled.style.opacity === '1').toBe(true)
     expect(settled.style.transform ?? '').not.toMatch(/translateX\(-?[1-9]/)
   })
 
-  it('turns back as well as forward', async () => {
+  it('turns back as well as forward without waiting for the animation', () => {
     const { button, status } = setup()
 
     act(() => button('Next').click())
-    await settle(1200)
     expect(status()).toMatch(/^Page 2 of/)
 
     act(() => button('Previous').click())
-    await settle(1200)
     expect(status()).toMatch(/^Page 1 of/)
   })
 
-  it('gives the outgoing page somewhere to go', () => {
-    const { pages } = setup()
-    // popLayout takes the outgoing page out of flow, which needs a positioned
-    // ancestor to be placed against. The offsets themselves need real layout, so
-    // they are checked in a browser rather than here.
-    expect(pages()[0]!.parentElement!.className).toContain('relative')
+  it('advances once for each queued click', () => {
+    const { button, status } = setup()
+    act(() => {
+      button('Next').click()
+      button('Next').click()
+    })
+    expect(status()).toMatch(/^Page 3 of/)
   })
 })

@@ -66,23 +66,21 @@ export default function Nav() {
       { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] },
     )
 
-    const pending = new Set(sections.map((section) => section.id))
-    const attach = () => {
-      for (const id of pending) {
+    const observeSections = () => {
+      observer.disconnect()
+      for (const { id } of sections) {
         const element = document.getElementById(id)
-        if (element) {
-          observer.observe(element)
-          pending.delete(id)
-        }
+        if (element) observer.observe(element)
       }
-      if (pending.size === 0) window.clearInterval(retry)
     }
 
-    const retry = window.setInterval(attach, 400)
-    attach()
+    const sectionMounts = new MutationObserver(observeSections)
+    const main = document.getElementById('main')
+    if (main) sectionMounts.observe(main, { childList: true })
+    observeSections()
 
     return () => {
-      window.clearInterval(retry)
+      sectionMounts.disconnect()
       observer.disconnect()
     }
   }, [route])

@@ -56,6 +56,7 @@ export function useDragScroll(
   const drag = useRef({ pointerId: -1, startX: 0, scrollLeft: 0, moved: false })
   const samples = useRef<PointerSample[]>([])
   const playback = useRef<AnimationPlaybackControls | null>(null)
+  const glideTarget = useRef<number | null>(null)
   const overscroll = useRef(0)
   const overscrollPlayback = useRef<AnimationPlaybackControls | null>(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -74,6 +75,7 @@ export function useDragScroll(
   const stopGlide = useCallback(() => {
     playback.current?.stop()
     playback.current = null
+    glideTarget.current = null
     const element = ref.current
     if (element) element.style.scrollSnapType = ''
   }, [])
@@ -133,6 +135,7 @@ export function useDragScroll(
       // Mandatory snapping would yank the rail mid-glide; it is restored on landing,
       // which is a snap point either way.
       element.style.scrollSnapType = 'none'
+      glideTarget.current = to
       playback.current = animate(from, to, {
         ...(velocity === 0 ? springSettle : springFling),
         velocity,
@@ -141,11 +144,33 @@ export function useDragScroll(
         },
         onComplete: () => {
           playback.current = null
+          glideTarget.current = null
           element.style.scrollSnapType = ''
         },
       })
     },
     [reduceMotion, stopGlide],
+  )
+
+  const stepBy = useCallback(
+    (direction: -1 | 1, wrap = false) => {
+      const element = ref.current
+      if (!element) return
+
+      // Advance from the card already requested, even if the rail is still gliding.
+      const from = glideTarget.current ?? element.scrollLeft
+      stopAnimation()
+      const limit = element.scrollWidth - element.clientWidth
+      const points = [...new Set(getSnapPoints(element).map((point) => Math.max(0, Math.min(point, limit))))]
+      if (points.length < 2) return
+
+      const index = points.indexOf(nearestPoint(points, from)) + direction
+      const next = wrap
+        ? (index + points.length) % points.length
+        : Math.max(0, Math.min(index, points.length - 1))
+      animateTo(points[next]!)
+    },
+    [animateTo, getSnapPoints, stopAnimation],
   )
 
   /**
@@ -253,10 +278,10 @@ export function useDragScroll(
       const current = drag.current
       if (event.pointerId !== current.pointerId) return
 
+      current.pointerId = -1
       if (element?.hasPointerCapture(event.pointerId)) {
         element.releasePointerCapture(event.pointerId)
       }
-      current.pointerId = -1
       setIsDragging(false)
 
       if (element && current.moved) {
@@ -284,7 +309,7 @@ export function useDragScroll(
       // The click event follows pointerup; reset only after it has had a chance to be
       // suppressed, so dragging across a card never activates it.
       window.setTimeout(() => {
-        drag.current.moved = false
+        if (drag.current === current) current.moved = false
       }, 0)
     },
     [animateTo, getSnapPoints, settleOverscroll],
@@ -301,12 +326,17 @@ export function useDragScroll(
     isDragging,
     stopAnimation,
     animateTo,
+    stepBy,
     peek,
     dragHandlers: {
       onPointerDown,
       onPointerMove,
       onPointerUp: finishDrag,
       onPointerCancel: finishDrag,
+      onLostPointerCapture: finishDrag,
+      onPointerLeave: (event: React.PointerEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) finishDrag(event)
+      },
       onClickCapture,
     },
   }

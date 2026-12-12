@@ -76,9 +76,14 @@ function scrollTo(top: number) {
 /** Where a page swap lands: a section by id, or a saved scroll position. */
 type Landing = { hash: string } | { top: number }
 
+let ticket = 0
+
 /** Swap pages inside a view transition when the browser has one and motion is welcome. */
-function commit(route: Route, landing: Landing) {
+async function commit(route: Route, landing: Landing, mine: number, beforeUpdate?: () => void) {
   const update = () => {
+    // A newer navigation can arrive while the browser captures the old page.
+    if (mine !== ticket) return
+    beforeUpdate?.()
     flushSync(() => {
       current = route
       listeners.forEach((listener) => listener())
@@ -93,7 +98,7 @@ function commit(route: Route, landing: Landing) {
   const animate =
     typeof document.startViewTransition === 'function' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (animate) document.startViewTransition(update)
+  if (animate) await document.startViewTransition(update).updateCallbackDone
   else update()
 }
 
@@ -102,8 +107,6 @@ function commit(route: Route, landing: Landing) {
  * (a second click, a quick Back) can start before an older one finishes; only the
  * latest one may commit, and a popped entry is read from the URL after loading.
  */
-let ticket = 0
-
 export async function navigate(path: string) {
   const mine = ++ticket
   const url = new URL(path, window.location.href)
@@ -111,16 +114,17 @@ export async function navigate(path: string) {
   const hash = url.hash.slice(1)
   if (route === current) {
     const target = hash ? document.getElementById(hash) : null
-    if (target) target.scrollIntoView({ behavior: 'smooth' })
+    if (target) target.scrollIntoView({ behavior: 'auto' })
     else scrollTo(0)
     return
   }
   await preloadRoute(route)
   if (mine !== ticket) return
-  // Remember where this entry was scrolled so Back returns to the same spot.
-  window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '')
-  window.history.pushState({ scrollY: 0 }, '', url.pathname + url.hash)
-  commit(route, hash ? { hash } : { top: 0 })
+  await commit(route, hash ? { hash } : { top: 0 }, mine, () => {
+    // Remember where this entry was scrolled so Back returns to the same spot.
+    window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '')
+    window.history.pushState(null, '', url.pathname + url.hash)
+  })
 }
 
 async function handlePopState() {
@@ -132,7 +136,8 @@ async function handlePopState() {
   const route = routeFor(window.location.pathname)
   if (mine !== ticket || route === current) return
   const saved = (window.history.state as { scrollY?: number } | null)?.scrollY
-  commit(route, { top: saved ?? 0 })
+  const hash = window.location.hash.slice(1)
+  await commit(route, saved === undefined && hash ? { hash } : { top: saved ?? 0 }, mine)
 }
 
 export function startRouter() {

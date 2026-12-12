@@ -297,6 +297,7 @@ export default function Experience() {
     isDragging,
     stopAnimation,
     animateTo,
+    stepBy,
     peek,
     dragHandlers,
   } = useDragScroll(getSnapPoints, Boolean(reduceMotion))
@@ -392,6 +393,12 @@ export default function Experience() {
             role="region"
             aria-label="Work experience carousel"
             tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget || event.altKey || event.metaKey || event.ctrlKey) return
+              if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+              event.preventDefault()
+              stepBy(event.key === 'ArrowLeft' ? -1 : 1)
+            }}
             onWheel={stopAnimation}
             onTouchStart={stopAnimation}
             {...dragHandlers}

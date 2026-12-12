@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-11T16:18:43.799Z",
+  "generatedAt": "2026-12-12T03:20:33.523Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -265,42 +265,42 @@
     {
       "month": "2026-10",
       "totals": {
-        "visits": 237,
-        "pageViews": 315
+        "visits": 355,
+        "pageViews": 545
       },
       "countries": [
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 131,
-          "pageViews": 205
+          "visits": 145,
+          "pageViews": 285
         },
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 46,
-          "pageViews": 46
+          "visits": 127,
+          "pageViews": 157
         },
         {
           "code": "FR",
           "numericCode": "250",
           "name": "France",
-          "visits": 10,
-          "pageViews": 10
-        },
-        {
-          "code": "PL",
-          "numericCode": "616",
-          "name": "Poland",
-          "visits": 10,
-          "pageViews": 10
+          "visits": 21,
+          "pageViews": 21
         },
         {
           "code": "DE",
           "numericCode": "276",
           "name": "Germany",
+          "visits": 10,
+          "pageViews": 30
+        },
+        {
+          "code": "PL",
+          "numericCode": "616",
+          "name": "Poland",
           "visits": 10,
           "pageViews": 10
         },
@@ -312,25 +312,84 @@
           "pageViews": 10
         },
         {
-          "code": "IE",
-          "numericCode": "372",
-          "name": "Ireland",
-          "visits": 6,
-          "pageViews": 6
-        },
-        {
           "code": "NL",
           "numericCode": "528",
           "name": "Netherlands",
-          "visits": 5,
-          "pageViews": 5
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "CN",
+          "numericCode": "156",
+          "name": "China",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "IE",
+          "numericCode": "372",
+          "name": "Ireland",
+          "visits": 10,
+          "pageViews": 10
         },
         {
           "code": "CA",
           "numericCode": "124",
           "name": "Canada",
-          "visits": 3,
-          "pageViews": 3
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "SG",
+          "numericCode": "702",
+          "name": "Singapore",
+          "visits": 1,
+          "pageViews": 1
+        }
+      ],
+      "finalized": true
+    },
+    {
+      "month": "2026-11",
+      "totals": {
+        "visits": 192,
+        "pageViews": 200
+      },
+      "countries": [
+        {
+          "code": "US",
+          "numericCode": "840",
+          "name": "United States",
+          "visits": 129,
+          "pageViews": 129
+        },
+        {
+          "code": "IN",
+          "numericCode": "356",
+          "name": "India",
+          "visits": 31,
+          "pageViews": 39
+        },
+        {
+          "code": "SG",
+          "numericCode": "702",
+          "name": "Singapore",
+          "visits": 11,
+          "pageViews": 11
+        },
+        {
+          "code": "PK",
+          "numericCode": "586",
+          "name": "Pakistan",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "CO",
+          "numericCode": "170",
+          "name": "Colombia",
+          "visits": 2,
+          "pageViews": 2
         },
         {
           "code": "CN",
@@ -340,16 +399,16 @@
           "pageViews": 2
         },
         {
-          "code": "SA",
-          "numericCode": "682",
-          "name": "Saudi Arabia",
-          "visits": 1,
-          "pageViews": 5
+          "code": "BR",
+          "numericCode": "076",
+          "name": "Brazil",
+          "visits": 2,
+          "pageViews": 2
         },
         {
-          "code": "AU",
-          "numericCode": "036",
-          "name": "Australia",
+          "code": "ET",
+          "numericCode": "231",
+          "name": "Ethiopia",
           "visits": 1,
           "pageViews": 1
         },
@@ -361,9 +420,82 @@
           "pageViews": 1
         },
         {
-          "code": "SG",
-          "numericCode": "702",
-          "name": "Singapore",
+          "code": "MA",
+          "numericCode": "504",
+          "name": "Morocco",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "ES",
+          "numericCode": "724",
+          "name": "Spain",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "LT",
+          "numericCode": "440",
+          "name": "Lithuania",
+          "visits": 1,
+          "pageViews": 1
+        }
+      ],
+      "finalized": true
+    },
+    {
+      "month": "2026-12",
+      "totals": {
+        "visits": 166,
+        "pageViews": 228
+      },
+      "countries": [
+        {
+          "code": "US",
+          "numericCode": "840",
+          "name": "United States",
+          "visits": 74,
+          "pageViews": 75
+        },
+        {
+          "code": "IN",
+          "numericCode": "356",
+          "name": "India",
+          "visits": 54,
+          "pageViews": 115
+        },
+        {
+          "code": "CN",
+          "numericCode": "156",
+          "name": "China",
+          "visits": 34,
+          "pageViews": 34
+        },
+        {
+          "code": "FR",
+          "numericCode": "250",
+          "name": "France",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "GB",
+          "numericCode": "826",
+          "name": "United Kingdom",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "CA",
+          "numericCode": "124",
+          "name": "Canada",
+          "visits": 1,
+          "pageViews": 1
+        },
+        {
+          "code": "KR",
+          "numericCode": "410",
+          "name": "South Korea",
           "visits": 1,
           "pageViews": 1
         }
