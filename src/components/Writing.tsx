@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   FaAmazon,
   FaArrowLeft,
@@ -12,7 +12,6 @@ import {
 } from 'react-icons/fa6'
 import { articles, books, medium, type Article, type Book } from '../data/writing'
 import { useDragScroll } from '../hooks/useDragScroll'
-import { nearestPoint, springSettle } from '../motion'
 import SectionHeading from './SectionHeading'
 
 const PAGE_SIZE = 4
@@ -141,7 +140,7 @@ function BookShelf({ reduceMotion }: { reduceMotion: boolean | null }) {
     ref: shelfRef,
     isDragging,
     stopAnimation,
-    animateTo,
+    stepBy,
     dragHandlers,
   } = useDragScroll(getSnapPoints, Boolean(reduceMotion))
 
@@ -163,19 +162,6 @@ function BookShelf({ reduceMotion }: { reduceMotion: boolean | null }) {
     return () => observer.disconnect()
   }, [])
 
-  /** Steps one slide along, springing to the same snap points a flick would land on. */
-  function scrollOneBook(direction: -1 | 1) {
-    const shelf = shelfRef.current
-    if (!shelf) return
-
-    const points = getSnapPoints(shelf)
-    const current = nearestPoint(points, shelf.scrollLeft)
-    const index = points.indexOf(current)
-    const next = points[Math.min(points.length - 1, Math.max(0, index + direction))]
-
-    if (next !== undefined) animateTo(next)
-  }
-
   return (
     <>
       <div className="mb-4 flex items-center justify-between gap-4">
@@ -187,7 +173,7 @@ function BookShelf({ reduceMotion }: { reduceMotion: boolean | null }) {
           <span className="mr-1 hidden text-13 text-muted sm:inline">Drag or swipe</span>
           <button
             type="button"
-            onClick={() => scrollOneBook(-1)}
+            onClick={() => stepBy(-1)}
             disabled={!canScrollLeft}
             aria-label="Previous book"
             className="icon-btn icon-btn-sm"
@@ -196,7 +182,7 @@ function BookShelf({ reduceMotion }: { reduceMotion: boolean | null }) {
           </button>
           <button
             type="button"
-            onClick={() => scrollOneBook(1)}
+            onClick={() => stepBy(1)}
             disabled={!canScrollRight}
             aria-label="Next book"
             className="icon-btn icon-btn-sm"
@@ -246,18 +232,15 @@ function BookShelf({ reduceMotion }: { reduceMotion: boolean | null }) {
 
 export default function Writing() {
   const reduceMotion = useReducedMotion()
-  const [page, setPage] = useState(0)
-  // Which way the pages are being turned, so a page can leave the side it is headed
-  // for and arrive from the side it came from.
-  const [direction, setDirection] = useState(1)
+  const [{ page, direction }, setPage] = useState({ page: 0, direction: 0 })
   const pageCount = Math.max(1, Math.ceil(articles.length / PAGE_SIZE))
   const pageItems = articles.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE)
 
-  function goToPage(next: number) {
-    const target = Math.max(0, Math.min(pageCount - 1, next))
-    if (target === page) return
-    setDirection(target > page ? 1 : -1)
-    setPage(target)
+  function turnPage(direction: -1 | 1) {
+    setPage((current) => {
+      const target = Math.max(0, Math.min(pageCount - 1, current.page + direction))
+      return target === current.page ? current : { page: target, direction }
+    })
   }
 
   return (
@@ -284,35 +267,23 @@ export default function Writing() {
           </a>
         </div>
 
-        {/*
-          `popLayout` takes the outgoing page out of flow so the incoming one occupies
-          its place immediately: the two cross rather than queue, which keeps a page
-          turn to one spring instead of two back to back. The grid's own `min-h` holds
-          the height while both are present.
-        */}
-        <div className="relative">
-          <AnimatePresence initial={false} mode="popLayout" custom={direction}>
-            <motion.div
-              key={page}
-              custom={direction}
-              initial={reduceMotion ? false : { opacity: 0, x: direction * 44 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * -44 }}
-              transition={reduceMotion ? { duration: 0 } : springSettle}
-              className="grid min-h-332 auto-rows-80 gap-4 sm:min-h-140 sm:grid-cols-2 sm:auto-rows-68"
-            >
-              {pageItems.map((a) => (
-                <ArticleCard key={a.id ?? a.url} a={a} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        <motion.div
+          key={page}
+          initial={reduceMotion || !direction ? false : { opacity: 0.7, x: direction * 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+          className="grid min-h-332 auto-rows-80 gap-4 sm:min-h-140 sm:grid-cols-2 sm:auto-rows-68"
+        >
+          {pageItems.map((a) => (
+            <ArticleCard key={a.id ?? a.url} a={a} />
+          ))}
+        </motion.div>
 
         {pageCount > 1 && (
           <div className="mt-6 flex items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => goToPage(page - 1)}
+              onClick={() => turnPage(-1)}
               disabled={page === 0}
               className="btn btn-secondary btn-sm"
             >
@@ -324,7 +295,7 @@ export default function Writing() {
             </span>
             <button
               type="button"
-              onClick={() => goToPage(page + 1)}
+              onClick={() => turnPage(1)}
               disabled={page === pageCount - 1}
               className="btn btn-secondary btn-sm"
             >

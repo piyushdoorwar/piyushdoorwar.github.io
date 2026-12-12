@@ -102,6 +102,36 @@ describe('navigate', () => {
     expect(router.currentRoute()).toBe('home')
     expect(window.location.pathname).toBe('/')
   })
+
+  it('does not change the page or history if a view transition was superseded before its update', async () => {
+    const router = await bootAt('/')
+    const capture = deferred()
+    const queued = deferred()
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    const startTransition: typeof document.startViewTransition = (update) => {
+      queued.resolve()
+      return {
+        updateCallbackDone: capture.promise.then(() => {
+          if (typeof update === 'function') return update()
+        }),
+      } as ViewTransition
+    }
+    const original = Object.getOwnPropertyDescriptor(document, 'startViewTransition')
+    Object.defineProperty(document, 'startViewTransition', { configurable: true, value: startTransition })
+
+    try {
+      const toMcp = router.navigate('/mcp/')
+      await queued.promise
+      await router.navigate('/#about')
+      capture.resolve()
+      await toMcp
+      expect(router.currentRoute()).toBe('home')
+      expect(window.location.pathname).toBe('/')
+    } finally {
+      if (original) Object.defineProperty(document, 'startViewTransition', original)
+      else Reflect.deleteProperty(document, 'startViewTransition')
+    }
+  })
 })
 
 describe('popstate', () => {

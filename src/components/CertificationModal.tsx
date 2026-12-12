@@ -178,7 +178,6 @@ export default function CertificationModal({
   const [activeIndex, setActiveIndex] = useState(0)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const activeIndexRef = useRef(0)
   const activeCertification = certifications[activeIndex]
   const hasMultiple = certifications.length > 1
 
@@ -197,6 +196,7 @@ export default function CertificationModal({
     isDragging,
     stopAnimation,
     animateTo,
+    stepBy,
     dragHandlers,
   } = useDragScroll(getSnapPoints, Boolean(reduceMotion))
 
@@ -206,7 +206,6 @@ export default function CertificationModal({
     if (!track || track.clientWidth === 0) return
     const index = Math.round(track.scrollLeft / track.clientWidth)
     const clamped = Math.max(0, Math.min(certifications.length - 1, index))
-    activeIndexRef.current = clamped
     setActiveIndex(clamped)
   }
 
@@ -220,12 +219,10 @@ export default function CertificationModal({
   )
 
   const moveBy = useCallback(
-    (amount: number) => {
-      if (!hasMultiple) return
-      const count = certifications.length
-      goTo((activeIndexRef.current + amount + count) % count)
+    (direction: -1 | 1) => {
+      if (hasMultiple) stepBy(direction, true)
     },
-    [certifications.length, goTo, hasMultiple],
+    [hasMultiple, stepBy],
   )
 
   useEffect(() => {

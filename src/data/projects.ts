@@ -1,4 +1,5 @@
 export type ProjectKind =
+  | 'Android App'
   | 'Desktop App'
   | 'VS Code Extension'
   | 'Chrome Extension'
@@ -55,6 +56,17 @@ export const projects: Project[] = [
       vscodeExtension: 'piyushdoorwar.gitable',
       githubRepo: 'piyushdoorwar/gitable',
     },
+  },
+  {
+    id: 'ahaarly',
+    name: 'Ahaarly',
+    kind: 'Android App',
+    tagline: 'Log meals by describing them or taking a photo.',
+    description:
+      'Ahaarly uses Claude to estimate the nutrition. Review the numbers before saving your meal to Health Connect.',
+    tags: ['Kotlin', 'Jetpack Compose', 'Health Connect'],
+    website: 'https://ahaarly.piyushdoorwar.com/',
+    stats: { githubRepo: 'piyushdoorwar/ahaarly' },
   },
   {
     id: 'npmll',
