@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:53:08.819Z",
+  "generatedAt": "2026-12-18T16:13:02.229Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,23 +446,23 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 199,
-        "pageViews": 268
+        "visits": 265,
+        "pageViews": 325
       },
       "countries": [
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 80,
-          "pageViews": 81
+          "visits": 145,
+          "pageViews": 145
         },
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 68,
-          "pageViews": 136
+          "visits": 51,
+          "pageViews": 107
         },
         {
           "code": "CN",
@@ -472,6 +472,62 @@
           "pageViews": 46
         },
         {
+          "code": "DE",
+          "numericCode": "276",
+          "name": "Germany",
+          "visits": 4,
+          "pageViews": 4
+        },
+        {
+          "code": "PL",
+          "numericCode": "616",
+          "name": "Poland",
+          "visits": 3,
+          "pageViews": 3
+        },
+        {
+          "code": "CA",
+          "numericCode": "124",
+          "name": "Canada",
+          "visits": 3,
+          "pageViews": 3
+        },
+        {
+          "code": "SG",
+          "numericCode": "702",
+          "name": "Singapore",
+          "visits": 3,
+          "pageViews": 3
+        },
+        {
+          "code": "GB",
+          "numericCode": "826",
+          "name": "United Kingdom",
+          "visits": 2,
+          "pageViews": 2
+        },
+        {
+          "code": "FR",
+          "numericCode": "250",
+          "name": "France",
+          "visits": 2,
+          "pageViews": 2
+        },
+        {
+          "code": "KR",
+          "numericCode": "410",
+          "name": "South Korea",
+          "visits": 2,
+          "pageViews": 2
+        },
+        {
+          "code": "ZA",
+          "numericCode": "710",
+          "name": "South Africa",
+          "visits": 1,
+          "pageViews": 5
+        },
+        {
           "code": "NL",
           "numericCode": "528",
           "name": "Netherlands",
@@ -479,30 +535,16 @@
           "pageViews": 1
         },
         {
-          "code": "FR",
-          "numericCode": "250",
-          "name": "France",
+          "code": "EC",
+          "numericCode": "218",
+          "name": "Ecuador",
           "visits": 1,
           "pageViews": 1
         },
         {
-          "code": "GB",
-          "numericCode": "826",
-          "name": "United Kingdom",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "CA",
-          "numericCode": "124",
-          "name": "Canada",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "KR",
-          "numericCode": "410",
-          "name": "South Korea",
+          "code": "FI",
+          "numericCode": "246",
+          "name": "Finland",
           "visits": 1,
           "pageViews": 1
         }
