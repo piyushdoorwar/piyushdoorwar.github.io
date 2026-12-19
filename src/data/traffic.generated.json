@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:13:02.229Z",
+  "generatedAt": "2026-12-19T15:27:31.445Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,37 +446,44 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 265,
-        "pageViews": 325
+        "visits": 285,
+        "pageViews": 346
       },
       "countries": [
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 145,
-          "pageViews": 145
+          "visits": 159,
+          "pageViews": 160
         },
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 51,
-          "pageViews": 107
+          "visits": 52,
+          "pageViews": 108
         },
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 46,
-          "pageViews": 46
+          "visits": 48,
+          "pageViews": 48
         },
         {
           "code": "DE",
           "numericCode": "276",
           "name": "Germany",
-          "visits": 4,
-          "pageViews": 4
+          "visits": 5,
+          "pageViews": 5
+        },
+        {
+          "code": "GB",
+          "numericCode": "826",
+          "name": "United Kingdom",
+          "visits": 3,
+          "pageViews": 3
         },
         {
           "code": "PL",
@@ -500,13 +507,6 @@
           "pageViews": 3
         },
         {
-          "code": "GB",
-          "numericCode": "826",
-          "name": "United Kingdom",
-          "visits": 2,
-          "pageViews": 2
-        },
-        {
           "code": "FR",
           "numericCode": "250",
           "name": "France",
@@ -517,6 +517,13 @@
           "code": "KR",
           "numericCode": "410",
           "name": "South Korea",
+          "visits": 2,
+          "pageViews": 2
+        },
+        {
+          "code": "FI",
+          "numericCode": "246",
+          "name": "Finland",
           "visits": 2,
           "pageViews": 2
         },
@@ -538,13 +545,6 @@
           "code": "EC",
           "numericCode": "218",
           "name": "Ecuador",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "FI",
-          "numericCode": "246",
-          "name": "Finland",
           "visits": 1,
           "pageViews": 1
         }
