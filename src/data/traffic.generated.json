@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T15:40:52.078Z",
+  "generatedAt": "2026-12-21T19:48:13.745Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,16 +446,16 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 303,
-        "pageViews": 366
+        "visits": 315,
+        "pageViews": 379
       },
       "countries": [
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 169,
-          "pageViews": 170
+          "visits": 181,
+          "pageViews": 183
         },
         {
           "code": "IN",
