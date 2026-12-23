@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:48:13.745Z",
+  "generatedAt": "2026-12-23T17:14:14.657Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,114 +446,72 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 315,
-        "pageViews": 379
+        "visits": 403,
+        "pageViews": 489
       },
       "countries": [
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 181,
-          "pageViews": 183
+          "visits": 141,
+          "pageViews": 142
         },
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 55,
-          "pageViews": 113
+          "visits": 118,
+          "pageViews": 203
         },
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 51,
-          "pageViews": 51
-        },
-        {
-          "code": "DE",
-          "numericCode": "276",
-          "name": "Germany",
-          "visits": 6,
-          "pageViews": 6
-        },
-        {
-          "code": "GB",
-          "numericCode": "826",
-          "name": "United Kingdom",
-          "visits": 3,
-          "pageViews": 3
-        },
-        {
-          "code": "PL",
-          "numericCode": "616",
-          "name": "Poland",
-          "visits": 3,
-          "pageViews": 3
+          "visits": 82,
+          "pageViews": 82
         },
         {
           "code": "CA",
           "numericCode": "124",
           "name": "Canada",
-          "visits": 3,
-          "pageViews": 3
+          "visits": 11,
+          "pageViews": 11
         },
         {
           "code": "SG",
           "numericCode": "702",
           "name": "Singapore",
-          "visits": 3,
-          "pageViews": 3
-        },
-        {
-          "code": "FR",
-          "numericCode": "250",
-          "name": "France",
-          "visits": 2,
-          "pageViews": 2
-        },
-        {
-          "code": "KR",
-          "numericCode": "410",
-          "name": "South Korea",
-          "visits": 2,
-          "pageViews": 2
-        },
-        {
-          "code": "FI",
-          "numericCode": "246",
-          "name": "Finland",
-          "visits": 2,
-          "pageViews": 2
-        },
-        {
-          "code": "ZA",
-          "numericCode": "710",
-          "name": "South Africa",
-          "visits": 1,
-          "pageViews": 5
+          "visits": 11,
+          "pageViews": 11
         },
         {
           "code": "NL",
           "numericCode": "528",
           "name": "Netherlands",
-          "visits": 1,
-          "pageViews": 1
-        },
-        {
-          "code": "SE",
-          "numericCode": "752",
-          "name": "Sweden",
-          "visits": 1,
-          "pageViews": 1
+          "visits": 10,
+          "pageViews": 10
         },
         {
           "code": "EC",
           "numericCode": "218",
           "name": "Ecuador",
-          "visits": 1,
-          "pageViews": 1
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "ZA",
+          "numericCode": "710",
+          "name": "South Africa",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "FI",
+          "numericCode": "246",
+          "name": "Finland",
+          "visits": 10,
+          "pageViews": 10
         }
       ]
     }
