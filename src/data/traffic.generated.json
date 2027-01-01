@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:52:26.152Z",
+  "generatedAt": "2027-01-01T18:10:58.691Z",
   "siteTag": "9b4b2abcbb7046afb54113940c138fb1",
   "months": [
     {
@@ -446,35 +446,56 @@
     {
       "month": "2026-12",
       "totals": {
-        "visits": 466,
-        "pageViews": 517
+        "visits": 586,
+        "pageViews": 667
       },
       "countries": [
         {
           "code": "US",
           "numericCode": "840",
           "name": "United States",
-          "visits": 263,
-          "pageViews": 264
+          "visits": 233,
+          "pageViews": 234
         },
         {
           "code": "CN",
           "numericCode": "156",
           "name": "China",
-          "visits": 134,
-          "pageViews": 134
+          "visits": 154,
+          "pageViews": 154
         },
         {
           "code": "IN",
           "numericCode": "356",
           "name": "India",
-          "visits": 46,
-          "pageViews": 96
+          "visits": 136,
+          "pageViews": 216
         },
         {
-          "code": "DE",
-          "numericCode": "276",
-          "name": "Germany",
+          "code": "NL",
+          "numericCode": "528",
+          "name": "Netherlands",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "CA",
+          "numericCode": "124",
+          "name": "Canada",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "EC",
+          "numericCode": "218",
+          "name": "Ecuador",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "ZA",
+          "numericCode": "710",
+          "name": "South Africa",
           "visits": 10,
           "pageViews": 10
         },
@@ -482,6 +503,13 @@
           "code": "SG",
           "numericCode": "702",
           "name": "Singapore",
+          "visits": 10,
+          "pageViews": 10
+        },
+        {
+          "code": "FI",
+          "numericCode": "246",
+          "name": "Finland",
           "visits": 10,
           "pageViews": 10
         },
@@ -505,6 +533,23 @@
           "name": "Saudi Arabia",
           "visits": 1,
           "pageViews": 1
+        }
+      ],
+      "finalized": true
+    },
+    {
+      "month": "2027-01",
+      "totals": {
+        "visits": 12,
+        "pageViews": 12
+      },
+      "countries": [
+        {
+          "code": "US",
+          "numericCode": "840",
+          "name": "United States",
+          "visits": 12,
+          "pageViews": 12
         }
       ]
     }
